@@ -1,23 +1,25 @@
 import numpy as np  # Only allowed import!!!
 
 # ====== Activation functions ======
-
-
 def sigmoid(z):
     # sigmoid(z) = 1 / (1 + exp(-z))
     return 1 / (1 + np.exp(-z))
 
 
 def relu(z):
-    raise NotImplementedError
+    return np.maximum(0, z)
 
 
 def tanh(z):
-    raise NotImplementedError
+    return (np.exp(z) - np.exp(-z)) / (np.exp(z) + np.exp(-z))
 
 
 def gelu(z):
-    raise NotImplementedError
+    # source: https://arxiv.org/pdf/1606.08415v3
+    # GELU(x) = xP(X ≤ x) = xΦ(x).
+    # Can be approximated by two formulas (see paper)
+    # due to simplicity I chose: z * sigmoid(1.702 z)
+    return z * sigmoid(1.702 * z)
 
 
 # ====== Logistic Regression ======
@@ -49,14 +51,3 @@ def softmax():
 
 # =========== MNIST training loop ===========
 # with batching
-
-
-# ============================
-list1 = [0.1, -0.2, .3, .45, .01]
-list2 = [1, 1, -1, 1, 0.5]
-# x = np.arange(1,6)
-x = np.array(list1)
-w = np.array(list2)
-z = sigmoid(np.dot(x, w))
-
-print(z)
