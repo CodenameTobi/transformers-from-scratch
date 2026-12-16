@@ -25,8 +25,9 @@ def gelu(z):
 # ====== Logistic Regression ======
 
 
-def bce():
-    raise NotImplementedError
+def bce(y_pred, y_true):
+    # BCE = - (1/N) * ∑_i=1^N [y_i * log(y_hat_i) + (1 - y_i) * log (1 - y_hat_i)]
+    return - np.mean(y_true * np.log(y_pred) + (1 - y_true) * np.log(1 - y_pred))
 
 # gradient descent
 
