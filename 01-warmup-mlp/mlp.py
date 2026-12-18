@@ -51,7 +51,7 @@ class LogisticRegression:
         self.db = None
         
     def forward(self):
-        self.z = np.dot(self.X, self.w) + self.b # m x 1
+        self.z = self.X @ self.w + self.b # m x 1
         self.pred = sigmoid(self.z)
         return self.pred
     
@@ -63,9 +63,9 @@ class LogisticRegression:
         diff = self.pred - self.y_true
         m = diff.size
         # dL/dw = 1/m * (y_pred - y_true)^T X
-        self.dw = (1/m) * np.dot(diff.T, self.X)
+        self.dw = (1/m) * diff.T @ self.X
         # dL/db = 1/m * (y_pred - y_true)^T [1, ..., 1]
-        self.db = (1/m) * np.dot(diff.T, np.ones(m))
+        self.db = (1/m) * diff.T @ np.ones(m)
             
     def update(self, lr):
         self.w = self.w - lr * self.dw
